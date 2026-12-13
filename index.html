@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto: Toji Fushiguro — Central de Performance Funcional</title>
+  <meta name="theme-color" content="#141413" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Projeto Toji" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #141413;
+      --content: #1a1918;
+      --card: #1d1c1a;
+      --sidebar: #181715;
+      --border: #2e2c28;
+      --card-border: #2a2824;
+      --foreground: #f2ede6;
+      --muted-foreground: #a59d92;
+      --placeholder: #736c63;
+      --code-foreground: #f0b878;
+      --primary: #e2a052;
+      --primary-foreground: #18130d;
+      --secondary: #282622;
+      --secondary-foreground: #e6dfd5;
+      --accent: #302d28;
+      --link: #e2a052;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    html.light {
+      --background: #f6f4f0;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #efece6;
+      --border: #e2ddd4;
+      --card-border: #e7e2d9;
+      --foreground: #1c1917;
+      --muted-foreground: #665e55;
+      --placeholder: #9a9186;
+      --code-foreground: #b45309;
+      --primary: #c97a24;
+      --primary-foreground: #ffffff;
+      --secondary: #ede9e2;
+      --secondary-foreground: #292524;
+      --accent: #e7e2d9;
+      --link: #b45309;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    .pill-primary {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .pill-success {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
+    }
+    .pill-warning {
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 28%, transparent);
+    }
+    .hero-banner {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--primary) 10%, var(--card)) 0%,
+        var(--card) 58%,
+        color-mix(in srgb, var(--success) 7%, var(--card)) 100%
+      );
+    }
+    .tab-shell {
+      background: color-mix(in srgb, var(--secondary) 75%, transparent);
+      border: 1px solid var(--border);
+    }
+    .card-interactive {
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .card-interactive:hover {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+    .day-active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    }
+    .accent-left-primary { border-left: 3px solid var(--primary); }
+    .accent-left-success { border-left: 3px solid var(--success); }
+    .accent-left-warning { border-left: 3px solid var(--warning); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-5 min-w-0">
+
+    <!-- Hero Header -->
+    <header class="hero-banner border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex items-start gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl pill-primary flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Performance Funcional · Fase 1</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full pill-success">Zero Lesões</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] mt-1">
+              Projeto: Toji Fushiguro
+            </h1>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 max-w-2xl leading-relaxed">
+              Força relativa, explosão, pegada de aço, handstand, muscle-up, mobilidade de quadril e motor híbrido — tudo estruturado para a sua praça + Kettlebell de 14 kg.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            Fase 1 · 4 Semanas
+          </span>
+          <button id="theme-toggle" onclick="toggleTheme()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition-colors" title="Alternar tema claro/escuro">
+            ☀ Claro
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[var(--border)]">
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg pill-primary flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">Dias Úteis</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">35–55 min</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg pill-primary flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">Sábado Híbrido</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">Longão / HYROX</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg pill-success flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h12M6 8v8M18 8v8M3 10v4M21 10v4"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">Arsenal</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">Praça + KB 14 kg</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg pill-warning flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">Prioridade</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">Quadril + Punhos</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <nav id="main-tabs" class="tab-shell p-1 rounded-xl flex items-center gap-1 overflow-x-auto whitespace-nowrap max-w-full"></nav>
+      <div id="context-pill" class="text-xs text-[var(--muted-foreground)]"></div>
+    </div>
+
+    <!-- Active View Container -->
+    <main id="panel-root" class="min-w-0"></main>
+
+  </div>
+
+  <script>
+    const TABS = [
+      { id: 'cronograma', label: 'Cronograma Fase 1' },
+      { id: 'guia', label: 'Guia de Exercícios' },
+      { id: 'hyrox', label: 'HYROX da Praça' },
+      { id: 'trilhas', label: 'Trilhas & Blindagem' },
+      { id: 'baseline', label: 'Baseline (Sem 0)' }
+    ];
+
+    const EXERCISE_CATEGORIES = [
+      'Todos',
+      'Handstand & Solo',
+      'Muscle-Up & Barra',
+      'Kettlebell 14 kg',
+      'Pegada & Antebraço',
+      'Quadril & Mobilidade',
+      'Pliometria & HYROX'
+    ];
+
+    const EXERCISES = [
+      {
+        name: 'Pirouette Bail',
+        pt: 'Saída Lateral Segura do Handstand',
+        cat: 'Handstand & Solo',
+        days: 'Seg',
+        equip: 'Chão / Grama + Parede',
+        steps: [
+          'Quando sentir que vai cair para trás (lado das costas), dê um passo lateral com uma das mãos.',
+          'Gire o quadril de lado como se estivesse saindo de uma estrela (cartwheel).',
+          'Aterrisse suavemente com um pé de cada vez, sempre em pé e no controle.'
+        ],
+        cue: 'Treine na grama primeiro — dominar essa saída elimina 100% do medo de virar de cabeça para baixo.',
+        yt: 'pirouette bail handstand tutorial'
+      },
+      {
+        name: 'Chest-to-Wall Handstand',
+        pt: 'Parada de Mão Barriga para a Parede',
+        cat: 'Handstand & Solo',
+        days: 'Seg · Sem 0',
+        equip: 'Parede',
+        steps: [
+          'Fique em prancha com os pés encostados na parede e vá subindo os pés enquanto aproxima as mãos.',
+          'Empurre o chão forte com os ombros (cotovelos 100% travados) e olhe entre as mãos.',
+          'Feche as costelas e contraia glúteos para manter o corpo em linha reta (sem "banana" na lombar).'
+        ],
+        cue: 'Não precisa encostar o nariz na parede no início; pare na distância em que se sentir seguro.',
+        yt: 'chest to wall handstand form tutorial'
+      },
+      {
+        name: 'Heel & Toe Pulls',
+        pt: 'Equilíbrio com Dedos e Palma na Parede',
+        cat: 'Handstand & Solo',
+        days: 'Sex',
+        equip: 'Parede',
+        steps: [
+          'Suba na parede (costas para a parede no Heel Pull; barriga para a parede no Toe Pull).',
+          'Aperte o chão com a ponta dos dedos (como garra) para puxar o corpo suavemente para o ponto de equilíbrio.',
+          'Tente flutuar 2 a 5 segundos sem encostar na parede usando microajustes dos dedos e punhos.'
+        ],
+        cue: 'O equilíbrio no handstand vem das mãos e dedos, não de chutar as pernas no ar.',
+        yt: 'handstand heel pulls toe pulls drill'
+      },
+      {
+        name: 'Handstand Kick-ups',
+        pt: 'Subida Controlada para a Parede',
+        cat: 'Handstand & Solo',
+        days: 'Qua',
+        equip: 'Parede / Grama',
+        steps: [
+          'Apoie as mãos a cerca de 1 palmo da parede com braços completamente estendidos.',
+          'Dê um impulso suave com uma perna estendida (tesoura) enquanto a outra empurra o chão.',
+          'Busque "tocar a parede sem fazer barulho" — controle vale mais que força.'
+        ],
+        cue: 'Nunca dobre os cotovelos na subida; mantenha os ombros ativos empurrando o chão.',
+        yt: 'how to kick up into handstand safely'
+      },
+      {
+        name: 'Pike Push-up',
+        pt: 'Flexão em V para Força de Ombros',
+        cat: 'Handstand & Solo',
+        days: 'Qui',
+        equip: 'Chão ou Banco',
+        steps: [
+          'Entre em posição de "V" invertido (quadril alto, pernas quase retas ou pés apoiados no banco).',
+          'Desça levando o topo da cabeça à frente da linha das mãos (formando um triângulo, não uma reta).',
+          'Empurre explosivamente de volta estendendo os cotovelos e encaixando a cabeça entre os braços.'
+        ],
+        cue: 'Cotovelos apontam levemente para trás (~45°), nunca abertos em 90° para os lados.',
+        yt: 'pike push up proper form tutorial'
+      },
+      {
+        name: 'Animal Flow & Cartwheel',
+        pt: 'Locomoção de Solo (Urso, Caranguejo, Macaco) e Estrela',
+        cat: 'Handstand & Solo',
+        days: 'Qua',
+        equip: 'Grama',
+        steps: [
+          'Urso (Bear): 4 apoios com joelhos 2 cm fora do chão, avançando mão e pé opostos.',
+          'Caranguejo (Crab) e Macaco (Ape): deslocamentos baixos apoiando mãos no chão e saltando lateralmente.',
+          'Estrela (Cartwheel): mãos tocam o chão em sequência (mão-mão-pé-pé) desenvolvendo noção espacial invertida.'
+        ],
+        cue: 'Movimentos fluidos e silenciosos — excelente para agilidade, punhos e coordenação acrobática.',
+        yt: 'animal flow bear crab ape locomotion beginner'
+      },
+      {
+        name: 'Scapular Pull-ups',
+        pt: 'Puxada Escapular na Barra Fixa',
+        cat: 'Muscle-Up & Barra',
+        days: 'Seg',
+        equip: 'Barra Alta',
+        steps: [
+          'Pendure-se na barra com os braços totalmente estendidos e relaxados (ombros perto das orelhas).',
+          'Sem dobrar os cotovelos, puxe as escápulas para baixo e para trás, elevando levemente o peito.',
+          'Segure 1 segundo no topo e retorne com controle.'
+        ],
+        cue: 'Aquecimento essencial que protege os ombros e ensina a iniciar a barra explosiva da forma certa.',
+        yt: 'scapular pull ups proper form'
+      },
+      {
+        name: 'High Pull-ups Explosivas',
+        pt: 'Barra Fixa Explosiva no Peito / Esterno',
+        cat: 'Muscle-Up & Barra',
+        days: 'Seg',
+        equip: 'Barra Alta',
+        steps: [
+          'Pegada pronada firme na largura dos ombros, corpo tenso (hollow).',
+          'Puxe com velocidade máxima pensando em levar os cotovelos para trás e a barra na direção do esterno/umbigo.',
+          'Faça apenas 3 reps de qualidade máxima e descanse 90 s completos entre séries.'
+        ],
+        cue: 'Se a barra parar de subir alto e rápido, encerre a série — treino de potência não é até a falha.',
+        yt: 'explosive high pull ups muscle up tutorial'
+      },
+      {
+        name: 'False Grip',
+        pt: 'Pegada Falsa (Punho por Cima da Barra)',
+        cat: 'Muscle-Up & Barra',
+        days: 'Seg · Sex',
+        equip: 'Barra Baixa / Alta',
+        steps: [
+          'Em vez de segurar a barra nos dedos, encaixe a base da palma/punho sobre o topo da barra.',
+          'Mantenha o punho flexionado por cima durante toda a puxada (comece treinando na barra baixa).',
+          'Isso encurta a alavanca e permite girar os ombros por cima da barra no Muscle-Up.'
+        ],
+        cue: 'No começo pega muito o antebraço — normal! Progrida aos poucos na barra baixa.',
+        yt: 'false grip bar muscle up tutorial'
+      },
+      {
+        name: 'Remada Australiana (Inverted Row)',
+        pt: 'Puxada Horizontal na Barra Baixa',
+        cat: 'Muscle-Up & Barra',
+        days: 'Seg · Sáb',
+        equip: 'Barra Baixa',
+        steps: [
+          'Entre embaixo da barra baixa, segure com pegada pronada (ou False Grip) e estenda o corpo em prancha.',
+          'Puxe o peito até encostar na barra mantendo glúteos e abdômen firmes (sem deixar o quadril cair).',
+          'Desça controlado até estender totalmente os braços.'
+        ],
+        cue: 'Quanto mais horizontal seu corpo ficar, mais pesado fica o exercício.',
+        yt: 'australian pull up inverted row proper form'
+      },
+      {
+        name: 'Transição Assistida na Barra Baixa',
+        pt: 'Drill Técnico de Giro do Muscle-Up',
+        cat: 'Muscle-Up & Barra',
+        days: 'Sex',
+        equip: 'Barra Baixa',
+        steps: [
+          'Agache ou sente à frente da barra baixa segurando em False Grip com os pés apoiados no chão.',
+          'Puxe a barra até o peito, mergulhe o tronco rápido à frente girando os cotovelos para cima da barra.',
+          'Empurre finalizando no topo (Straight Bar Dip) e reverta o movimento lentamente na descida.'
+        ],
+        cue: 'Use o mínimo de ajuda das pernas possível — o segredo é trazer a barra perto do corpo na virada.',
+        yt: 'low bar muscle up transition drill'
+      },
+      {
+        name: 'Straight Bar Dip / Paralelas',
+        pt: 'Mergulho na Barra Reta ou Paralelas',
+        cat: 'Muscle-Up & Barra',
+        days: 'Seg · Sem 0',
+        equip: 'Paralelas / Barra Baixa',
+        steps: [
+          'No topo das paralelas ou da barra reta, estabilize os ombros empurrando para baixo.',
+          'Desça com controle inclinando levemente o peito à frente até os ombros alinharem com os cotovelos.',
+          'Suba com explosão até travar os cotovelos.'
+        ],
+        cue: 'Na barra reta, incline as pernas levemente à frente (em L suave) para equilibrar o centro de massa.',
+        yt: 'straight bar dip calisthenics form'
+      },
+      {
+        name: 'Turkish Get-Up (TGU)',
+        pt: 'Levantamento Turco com Kettlebell',
+        cat: 'Kettlebell 14 kg',
+        days: 'Qui',
+        equip: 'Kettlebell 14 kg',
+        steps: [
+          'Deitado, empurre o KB com o braço direito (joelho direito dobrado) e mantenha o olhar fixo no peso.',
+          'Suba em etapas limpas: cotovelo esquerdo → mão esquerda → ponte de quadril → passa perna para ajoelhar → fica em pé.',
+          'Reverta cada etapa exatamente na ordem inversa até deitar no chão com controle total.'
+        ],
+        cue: 'Movimento lento e cirúrgico: braço do KB sempre apontado para o teto, ombro encaixado.',
+        yt: 'turkish get up kettlebell step by step tutorial'
+      },
+      {
+        name: 'KB Swing Explosivo',
+        pt: 'Balanço de Quadril com Kettlebell',
+        cat: 'Kettlebell 14 kg',
+        days: 'Qui · Sáb',
+        equip: 'Kettlebell 14 kg',
+        steps: [
+          'Não é agachamento! Faça dobradiça de quadril jogando o bumbum para trás com costas retas e KB entre as coxas.',
+          'Estenda o quadril com explosão contraindo forte glúteos e abdômen — os braços só guiam o peso até a altura do peito.',
+          'Espere o KB cair próximo ao quadril antes de dobrar novamente.'
+        ],
+        cue: 'Se a lombar doer, você está dobrando cedo demais ou levantando com os braços em vez do quadril.',
+        yt: 'kettlebell swing proper form hardstyle tutorial'
+      },
+      {
+        name: 'Single-Leg RDL',
+        pt: 'Stiff Unilateral com Kettlebell',
+        cat: 'Kettlebell 14 kg',
+        days: 'Qui',
+        equip: 'Kettlebell 14 kg',
+        steps: [
+          'Apoie-se em uma perna (joelho levemente destravado) segurando o KB na mão oposta ou nas duas mãos.',
+          'Incline o tronco à frente mantendo a coluna reta enquanto a perna livre sobe estendida atrás (como gangorra).',
+          'Empurre o chão com o pé de apoio contraindo o glúteo para voltar em pé.'
+        ],
+        cue: 'Mantenha os dois lados do quadril apontando para o chão (não gire a pelve para fora).',
+        yt: 'single leg rdl kettlebell form tutorial'
+      },
+      {
+        name: 'KB Goblet Thruster',
+        pt: 'Agachamento + Empurrada Acima da Cabeça',
+        cat: 'Kettlebell 14 kg',
+        days: 'Sáb (HYROX)',
+        equip: 'Kettlebell 14 kg',
+        steps: [
+          'Segure o KB pelas alças na frente do peito (posição Goblet) com cotovelos fechados.',
+          'Desça em agachamento profundo mantendo o tronco ereto.',
+          'Suba explosivamente aproveitando o embalo das pernas para empurrar o KB acima da cabeça.'
+        ],
+        cue: 'Substituto perfeito das Wall Balls do HYROX — sincronize a respiração soltando o ar no topo.',
+        yt: 'kettlebell goblet thruster exercise form'
+      },
+      {
+        name: 'Dead Hang & Grip Switches',
+        pt: 'Pendura na Barra e Troca de Mãos',
+        cat: 'Pegada & Antebraço',
+        days: 'Seg · Qui · Dom',
+        equip: 'Barra Alta',
+        steps: [
+          'Dead Hang: pendure-se com pegada pronada firme (polegar envolvendo a barra) e respire calmo.',
+          'Nos últimos 10 s (dias de força), aperte a barra como se fosse esmagar o ferro.',
+          'Grip Switches: pendurado ativo, solte rapidamente uma mão para tocar o ombro oposto ou alternar a pegada.'
+        ],
+        cue: 'No domingo faça passivo/relaxado para descomprimir coluna; na segunda/quinta faça ativo para força.',
+        yt: 'dead hang grip switches forearm strength'
+      },
+      {
+        name: 'KB Bottoms-Up Hold',
+        pt: 'Sustentação com Kettlebell Fundo para Cima',
+        cat: 'Pegada & Antebraço',
+        days: 'Seg',
+        equip: 'Kettlebell 14 kg',
+        steps: [
+          'Segure a alça do KB com o fundo pesado apontando para o teto, cotovelo em 90° à frente do corpo.',
+          'Aperte a alça com força máxima para o peso não tombar para os lados.',
+          'Sustente parado ou caminhe devagar mantendo o punho 100% reto (neutro).'
+        ],
+        cue: 'Ativa absurdamente o antebraço e os estabilizadores profundos do ombro (blindagem p/ Handstand).',
+        yt: 'kettlebell bottoms up hold carry form'
+      },
+      {
+        name: 'Single-Arm KB Suitcase Carry',
+        pt: 'Caminhada Mala com 1 Mão',
+        cat: 'Pegada & Antebraço',
+        days: 'Qui · Sáb',
+        equip: 'Kettlebell 14 kg',
+        steps: [
+          'Segure o KB de 14 kg em apenas uma mão ao lado do corpo, como uma mala pesada.',
+          'Caminhe com passos firmes mantendo os dois ombros perfeitamente nivelados e o tronco reto.',
+          'Complete a distância (40–50 m) e troque de braço.'
+        ],
+        cue: 'Não deixe o peso encostar na coxa nem entorte o tronco — seu core lateral e antebraço vão pegar fogo.',
+        yt: 'kettlebell suitcase carry proper form'
+      },
+      {
+        name: 'Seated Straight-Leg Lifts',
+        pt: 'Elevação de Perna Estendida Sentado',
+        cat: 'Quadril & Mobilidade',
+        days: 'Ter · Sem 0',
+        equip: 'Chão',
+        steps: [
+          'Sente-se no chão com as duas pernas estendidas à frente e a coluna ereta.',
+          'Apoie as mãos no chão ao lado das coxas (quanto mais à frente, mais difícil; mais atrás, mais leve).',
+          'Sem jogar o tronco para trás, eleve 1 perna estendida, segure 1 segundo no topo e desça suave.'
+        ],
+        cue: 'Exercício nº 1 para curar câimbra no flexor: se ameaçar dar câimbra, recue um pouco as mãos.',
+        yt: 'seated straight leg lifts hip flexor strength'
+      },
+      {
+        name: 'Couch Stretch',
+        pt: 'Alongamento Ativo de Flexor de Quadril',
+        cat: 'Quadril & Mobilidade',
+        days: 'Ter · Dom',
+        equip: 'Parede ou Banco',
+        steps: [
+          'Apoie um joelho perto da parede/banco (peito do pé encostado atrás) e coloque o outro pé à frente em 90°.',
+          'Contraia FORTE o glúteo da perna de trás e encaixe a pelve (sem arquear a lombar).',
+          'Só suba o tronco até onde conseguir manter o glúteo contraído e a lombar neutra.'
+        ],
+        cue: 'Se você arquear a lombar, não alonga o flexor — a contração do glúteo é o que destrava o quadril.',
+        yt: 'couch stretch hip flexor proper form'
+      },
+      {
+        name: '90/90 Hip Switches & Cossack',
+        pt: 'Trocas de Quadril 90/90 e Agachamento Cossaco',
+        cat: 'Quadril & Mobilidade',
+        days: 'Ter · Dom',
+        equip: 'Chão',
+        steps: [
+          '90/90: sentado com as duas pernas dobradas em 90° para um lado, gire os joelhos para o outro lado sem tirar os calcanhares do lugar.',
+          'Cossack Squat: pernas bem afastadas, agache fundo para um lado mantendo a outra perna estendida (ponta do pé p/ cima).',
+          'Alterne os lados com controle total e peito aberto.'
+        ],
+        cue: 'Excelente para mobilidade lateral de escalada, agilidade e saúde de joelhos/quadril.',
+        yt: '90 90 hip switches cossack squat mobility'
+      },
+      {
+        name: 'Psoas March & Hanging Raises',
+        pt: 'Marcha de Flexor & Elevação de Pernas na Barra',
+        cat: 'Quadril & Mobilidade',
+        days: 'Qua · Dom',
+        equip: 'Chão / Barra',
+        steps: [
+          'Psoas March: em pé, eleve um joelho acima da linha do quadril sem inclinar para trás e segure 2 s no topo.',
+          'Hanging Raises: pendurado na barra, suba joelhos (ou pernas retas) enrolando a pelve para cima.',
+          'Desça em 3 segundos controlados, zerando qualquer balanço do corpo.'
+        ],
+        cue: 'Enrolar a pelve no topo é o que ativa abdômen + flexores de forma funcional para o Muscle-Up.',
+        yt: 'hanging knee raises strict form no swing'
+      },
+      {
+        name: 'Hollow Body Hold',
+        pt: 'Posição Canoinha (Core Ginástico)',
+        cat: 'Quadril & Mobilidade',
+        days: 'Qua',
+        equip: 'Chão / Grama',
+        steps: [
+          'Deitado de costas, pressione 100% a lombar contra o chão (sem deixar espaço passar embaixo).',
+          'Tire ombros e pernas estendidas alguns centímetros do chão formando uma leve "banana".',
+          'Se a lombar descolar do chão, dobre um joelho ou traga os braços ao lado do corpo para facilitar.'
+        ],
+        cue: 'É a postura exata que você precisa manter invertido no Handstand e na puxada da barra.',
+        yt: 'hollow body hold proper form gymnastics'
+      },
+      {
+        name: 'Broad Jump & Burpee Broad Jump',
+        pt: 'Salto Horizontal & Burpee com Salto à Frente',
+        cat: 'Pliometria & HYROX',
+        days: 'Ter · Sex · Sáb',
+        equip: 'Grama / Piso',
+        steps: [
+          'Broad Jump: jogue os braços atrás carregando o quadril e salte o mais longe possível, aterrissando macio.',
+          'Burpee Broad Jump: faça o burpee com peito no chão, puxe os pés perto das mãos e dê um salto horizontal à frente.',
+          'No HYROX da Praça, mantenha ritmo constante sem parar entre os saltos.'
+        ],
+        cue: 'Aterrissagem silenciosa com joelhos alinhados (nunca caindo para dentro).',
+        yt: 'hyrox burpee broad jump technique efficiency'
+      },
+      {
+        name: 'Bear Crawl Explosivo',
+        pt: 'Caminhada do Urso (Substituto do Sled Push)',
+        cat: 'Pliometria & HYROX',
+        days: 'Sáb (HYROX)',
+        equip: 'Grama / Piso',
+        steps: [
+          'Apoie mãos e pontas dos pés no chão com joelhos baixos (próximos ao solo) e costas paralelas ao chão.',
+          'Avance rápido e forte empurrando o solo com pernas e ombros simultaneamente.',
+          'Mantenha o quadril baixo — não empine o bumbum lá no alto.'
+        ],
+        cue: 'Trabalha quadríceps, ombros e core sob fadiga de corrida de forma parecida ao empurrão de trenó.',
+        yt: 'bear crawl exercise proper form conditioning'
+      }
+    ];
+
+    const WEEK_CONFIG = {
+      1: {
+        label: 'Semana 1 · Base & Adaptação',
+        terCorrida: '8\' leve + 6×400 m forte (pausa 90 s trote) + 5\' soltura',
+        sexEmom: 'EMOM 10\': 8 burpees/min (80 total) — foco cadência e respiração',
+        sabBadge: 'Corrida Longa',
+        sabTitle: 'Corrida Longa Progressiva — 8 km',
+        sabDetail: '8 km contínuos em Zona 2 conversacional para reconstruir motor aeróbico + 10 min mobilidade.',
+        sabFast: '6 km em Zona 2 + 5 min mobilidade de quadril.'
+      },
+      2: {
+        label: 'Semana 2 · Construção + Half-HYROX',
+        terCorrida: '8\' leve + 6×400 m forte (ligeiramente mais rápido que Sem 1) + 5\' soltura',
+        sexEmom: 'EMOM 10\': 9 burpees/min (90 total)',
+        sabBadge: 'HYROX da Praça',
+        sabTitle: 'HYROX da Praça — Versão Half (6 Blocos)',
+        sabDetail: '6×800 m de corrida intercalados com as Estações 1 a 6 (Swings, Bear Crawl, Australiana, Burpee BJ, Burpees, Suitcase Carry).',
+        sabFast: '4×800 m com as Estações 1, 3, 4 e 6 (35–40 min).'
+      },
+      3: {
+        label: 'Semana 3 · Volume & Limiar',
+        terCorrida: '8\' leve + 15–18\' Tempo Run (ritmo limiar 7,5–8/10) + 5\' soltura',
+        sexEmom: 'EMOM 10\': 10 burpees/min (100 total)',
+        sabBadge: 'Corrida Longa',
+        sabTitle: 'Corrida Longa Progressiva — 10 km',
+        sabDetail: '8 km em Zona 2 + últimos 2 km em ritmo firme de 10 km + 10 min mobilidade.',
+        sabFast: '7 km (5 km Z2 + 2 km firme).'
+      },
+      4: {
+        label: 'Semana 4 · Pico + Full-HYROX',
+        terCorrida: '8\' leve + 20\' Tempo Run firme (ritmo 5 km/10 km) + 5\' soltura',
+        sexEmom: 'EMOM 10\': 8 burpees + 2 Burpee Broad Jumps/min (100 total)',
+        sabBadge: 'HYROX da Praça',
+        sabTitle: 'HYROX da Praça — Versão Full (8 Blocos)',
+        sabDetail: '8×800 m (ou 1 km) intercalados com todas as 8 estações (incluindo KB Walking Lunges e KB Goblet Thrusters).',
+        sabFast: '6×600 m com Estações 1, 3, 4, 6, 7 e 8.'
+      }
+    };
+
+    function getSchedule(weekNum) {
+      const w = WEEK_CONFIG[weekNum];
+      return [
+        {
+          short: 'Seg', full: 'Segunda-feira', dur: '45–55 min', fastDur: '30 min',
+          focus: 'Handstand + Explosão Muscle-Up + Pegada', loc: 'Praça + KB 14 kg', intensity: 4,
+          cue: 'Qualidade máxima nas 5×3 High Pull-ups: pare a série antes da velocidade da puxada cair.',
+          blocks: [
+            { tag: 'Aquecimento · 6 min', title: 'Punhos & Escápulas', detail: '10× balanço de punhos em 4 apoios (3 direções) + 10× scapular pull-ups.', core: true },
+            { tag: 'Bloco 1 · Skill (12 min)', title: 'Handstand + Saída Segura', detail: 'Pirouette Bail (4–5× saindo de lado) + Chest-to-Wall 4×20–30 s alinhado.', core: true },
+            { tag: 'Bloco 2 · Explosão (10 min)', title: 'High Pull-ups Explosivas', detail: '5×3 reps puxando o mais alto possível (alvo peito/esterno). Pausa 90 s.', core: true },
+            { tag: 'Bloco 3 · Força (15 min)', title: 'Bi-set Dips + Australiana False Grip', detail: '4×8–10 Dips (paralela/barra reta) + 4×8–10 Remada na barra baixa em False Grip.', core: false },
+            { tag: 'Bloco 4 · Pegada (6 min)', title: 'Dead Hang + KB Bottoms-Up', detail: 'Dead Hang pronado 3×30–45 s + KB fundo p/ cima 2×20 s/lado.', core: false }
+          ]
+        },
+        {
+          short: 'Ter', full: 'Terça-feira', dur: '40–50 min', fastDur: '30 min',
+          focus: 'Pliometria + Corrida 5 km + Flexores de Quadril', loc: 'Praça + Rua', intensity: 4,
+          cue: 'Aterrissagem macia nos saltos. Nos lifts sentados, recue levemente as mãos se ameaçar câimbra.',
+          blocks: [
+            { tag: 'Aquecimento · 8 min', title: 'Mobilidade Dinâmica de Quadril', detail: 'Leg swings (frontal/lateral) + Couch Stretch 30 s/lado + 10× 90/90 switches.', core: true },
+            { tag: 'Bloco 1 · Potência (10 min)', title: 'Broad Jumps + Saltos no Banco', detail: '4×3 Broad Jumps (máx. distância) + 3×5 Box Jumps no banco/mureta.', core: true },
+            { tag: 'Bloco 2 · Corrida (22–28 min)', title: 'Qualidade para 5 km Forte', detail: w.terCorrida + '.', core: true },
+            { tag: 'Bloco 3 · Flexores (6 min)', title: 'Seated Straight-Leg Lifts + Couch', detail: '3×8/perna sentado costas retas + Couch Stretch ativo 2×45 s/lado (contraindo glúteo).', core: false }
+          ]
+        },
+        {
+          short: 'Qua', full: 'Quarta-feira', dur: '35–45 min', fastDur: '28 min',
+          focus: 'Handstand/Acrobacia de Solo + Corrida Z2 + Core', loc: 'Grama + Rua', intensity: 2,
+          cue: 'Corra de fato leve na Zona 2 — esse dia constrói seu motor de 21 km sem roubar energia da semana.',
+          blocks: [
+            { tag: 'Bloco 1 · Solo (12 min)', title: 'Kick-ups + Animal Flow na Grama', detail: '5×3 subidas suaves na parede + Urso/Caranguejo/Macaco + 4–6 Estrelas (Cartwheels).', core: true },
+            { tag: 'Bloco 2 · Base (25 min)', title: 'Corrida Contínua Zona 2', detail: 'Ritmo 100% conversacional (consegue falar frases inteiras sem ofegar).', core: true },
+            { tag: 'Bloco 3 · Core (6 min)', title: 'Hanging Raises + Hollow Hold', detail: '3×8–10 elevação de joelho lenta na barra (descida 3 s) + 3×25–30 s Hollow.', core: false }
+          ]
+        },
+        {
+          short: 'Qui', full: 'Quinta-feira', dur: '45–55 min', fastDur: '30 min',
+          focus: 'Força Funcional Full Body (KB 14 kg) + Pegada Monstra', loc: 'Casa ou Praça', intensity: 4,
+          cue: 'No Suitcase Carry, mantenha ombros nivelados e abdômen travado — não deixe os 14 kg te entortarem.',
+          blocks: [
+            { tag: 'Bloco 1 · Blindagem (10 min)', title: 'Turkish Get-Up (KB 14 kg)', detail: '3–4 reps alternadas por lado (6–8 total). Ouro para ombro, core e quadril.', core: true },
+            { tag: 'Bloco 2 · Quadril & Pernas (18 min)', title: 'Swings + Búlgaro + Single-Leg RDL', detail: '5×15 KB Swings explosivos + 3×8–10 Búlgaro no banco + 3×8 RDL unilateral.', core: true },
+            { tag: 'Bloco 3 · Ombro (8 min)', title: 'Pike Push-ups', detail: '4×6–8 reps (chão ou pés elevados no banco), construindo força vertical p/ Handstand.', core: false },
+            { tag: 'Bloco 4 · Pegada (6 min)', title: 'Suitcase Carry + Grip Switches', detail: '3×40 m/braço carregando KB 14 kg + 3×20–30 s troca de mãos ou hang com toalha.', core: true }
+          ]
+        },
+        {
+          short: 'Sex', full: 'Sexta-feira', dur: '35–45 min', fastDur: '28 min',
+          focus: 'Equilíbrio Handstand + Drills Muscle-Up + EMOM Burpees', loc: 'Praça', intensity: 3,
+          cue: 'Use a ponta dos dedos como freio no Handstand e cadencie os burpees desde o minuto 1.',
+          blocks: [
+            { tag: 'Bloco 1 · Equilíbrio (10 min)', title: 'Heel / Toe Pulls na Parede', detail: '5–6 séries curtas apertando o chão com os dedos para flutuar 2–5 s fora da parede.', core: true },
+            { tag: 'Bloco 2 · Técnica (12 min)', title: 'Transição Barra Baixa + Negativas', detail: '4×5 transições lentas em False Grip na barra baixa + 3×3 negativas de 5 s.', core: true },
+            { tag: 'Bloco 3 · Motor (10 min)', title: 'EMOM 10 Minutos de Burpees', detail: w.sexEmom + '.', core: true }
+          ]
+        },
+        {
+          short: 'Sáb', full: 'Sábado (Tempo Livre)', dur: '60–75 min', fastDur: '40 min',
+          focus: w.sabTitle, loc: 'Praça + Rua + KB 14 kg', intensity: 5,
+          cue: 'Dia âncora do fim de semana: controle a corrida nos primeiros blocos para terminar forte.',
+          blocks: [
+            { tag: 'Bloco Principal · ' + w.sabBadge, title: w.sabTitle, detail: w.sabDetail, core: true },
+            { tag: 'Versão Expressa (se precisar)', title: 'Alternativa 35–40 min', detail: w.sabFast, core: false },
+            { tag: 'Fechamento · 10 min', title: 'Soltura Articular', detail: 'Quadril (Couch Stretch), panturrilha, tornozelo e rotação torácica.', core: false }
+          ]
+        },
+        {
+          short: 'Dom', full: 'Domingo', dur: '20–30 min', fastDur: '15 min',
+          focus: 'Recuperação Ativa: Quadril Livre & Punhos de Aço', loc: 'Casa ou Parque', intensity: 1,
+          cue: 'Esforço 3/10 — o objetivo é sair com as articulações mais soltas do que quando começou.',
+          blocks: [
+            { tag: 'Bloco 1 · 10–15 min', title: 'Caminhada Leve', detail: 'Circulação ativa para drenar fadiga muscular do sábado.', core: true },
+            { tag: 'Bloco 2 · 2 Voltas', title: 'Circuito Quadril & Punhos', detail: 'Couch Stretch 60–90 s/lado · 90/90 sem mãos (10×) · Cossack sem peso (8/lado) · Psoas March (10/lado) · Dead Hang solto 2×30 s · Punhos 2 min.', core: true }
+          ]
+        }
+      ];
+    }
+
+    const HYROX_STATIONS = [
+      { n: 1, official: 'SkiErg 1000 m', adapted: 'KB Swings Explosivos (14 kg)', target: '40 reps', focus: 'Posterior + pulmão', half: true },
+      { n: 2, official: 'Sled Push 50 m', adapted: 'Bear Crawl Explosivo / Broad Jumps', target: '40 m (ou 20 saltos)', focus: 'Empurrada pernas + ombro', half: true },
+      { n: 3, official: 'Sled Pull 50 m', adapted: 'Remada Australiana (Barra Baixa)', target: '25 reps', focus: 'Dorsal + pegada', half: true },
+      { n: 4, official: 'Burpee Broad Jumps 80 m', adapted: 'Burpee Broad Jumps (grama/piso)', target: '40–50 m', focus: '100% fiel ao HYROX', half: true },
+      { n: 5, official: 'Rowing 1000 m', adapted: 'Burpees contínuos / Shuttle 20 m', target: '30 reps (ou 10×20 m)', focus: 'Motor anaeróbico', half: true },
+      { n: 6, official: 'Farmers Carry 200 m', adapted: 'Single-Arm KB Suitcase Carry (14 kg)', target: '100 m (50 m/braço)', focus: 'Antebraço + core lateral', half: true },
+      { n: 7, official: 'Sandbag Lunges 100 m', adapted: 'KB Goblet Walking Lunges (14 kg)', target: '40–50 m', focus: 'Pernas sob fadiga', half: false },
+      { n: 8, official: 'Wall Balls 100 reps', adapted: 'KB Goblet Thrusters (14 kg)', target: '40 reps', focus: 'Agachamento + ombro final', half: false }
+    ];
+
+    const SKILLS = [
+      {
+        title: 'Muscle-Up',
+        subtitle: 'De 4–8 barras estritas ao Muscle-Up limpo',
+        steps: [
+          { tag: 'Fase Atual · Sem 1–4', active: true, goal: 'High Pull-ups explosivas (peito na barra) + 10 Dips limpos + Transição assistida na barra baixa em False Grip.' },
+          { tag: 'Nível 2 · Sem 5–8', active: false, goal: '10–12 Pull-ups estritas + 5 Pull-ups na linha do umbigo + Straight Bar Dips sólidos + Negativa lenta na barra alta.' },
+          { tag: 'Meta · Sem 9–12', active: false, goal: 'Muscle-Up com timing limpo na barra fixa → evolução para repetições estritas.' }
+        ]
+      },
+      {
+        title: 'Handstand & Solo',
+        subtitle: 'Do medo de inverter ao equilíbrio livre no chão',
+        steps: [
+          { tag: 'Fase Atual · Sem 1–4', active: true, goal: 'Punhos blindados + Pirouette Bail automático + 30 s Chest-to-Wall alinhado + Animal Flow e Estrela na grama.' },
+          { tag: 'Nível 2 · Sem 5–8', active: false, goal: 'Heel/Toe Pulls com 5–10 s fora da parede + 45–60 s linha reta + Pike Push-ups com pés elevados.' },
+          { tag: 'Meta · Sem 9–12', active: false, goal: 'Kick-up livre no chão (10–20 s consistentes) + transições acrobáticas básicas.' }
+        ]
+      },
+      {
+        title: 'Protocolo Anti-Câimbra de Quadril',
+        subtitle: 'Destravando flexores tensos e fracos na faixa curta',
+        steps: [
+          { tag: 'Pilar 1 · Soltura Ativa', active: true, goal: 'Couch Stretch (45–90 s/lado) sempre contraindo o glúteo da perna de trás (inibição recíproca).' },
+          { tag: 'Pilar 2 · Força Encurtada', active: true, goal: 'Seated Straight-Leg Lifts (3×8/lado) + Psoas March — elimina a câimbra fortalecendo exatamente onde trava.' },
+          { tag: 'Pilar 3 · Transferência', active: false, goal: 'Hanging Leg Raises controlados + KB Swings explosivos para corrida forte e saltos.' }
+        ]
+      },
+      {
+        title: 'Pegada & Antebraço de Aço',
+        subtitle: 'Base para escalada, barra e carries pesados',
+        steps: [
+          { tag: 'Pilar 1 · Resistência', active: true, goal: 'Dead Hang pronado 3×30–45 s (meta 60–90 s) + troca de mãos na barra (Grip Switches).' },
+          { tag: 'Pilar 2 · Torque & Ombro', active: true, goal: 'KB Bottoms-Up Hold/Walk (14 kg) — força profunda de antebraço e estabilidade escapular.' },
+          { tag: 'Pilar 3 · Carga Real', active: false, goal: 'Single-Arm KB Suitcase Carry (40–100 m) + False Grip + Hang com toalha.' }
+        ]
+      }
+    ];
+
+    const BASELINE_TESTS = [
+      { id: 'pullup', day: 'Dia A', name: 'Pull-up estrita (máx.)', placeholder: 'ex: 7 reps (2 no peito)', guide: 'Queixo limpo acima da barra, sem balanço.' },
+      { id: 'pushup', day: 'Dia A', name: 'Flexão estrita (máx.)', placeholder: 'ex: 28 reps', guide: 'Peito tocando o chão, corpo firme em prancha.' },
+      { id: 'dips', day: 'Dia A', name: 'Dips na paralela (máx.)', placeholder: 'ex: 12 reps', guide: 'Ombro na linha do cotovelo e extensão completa.' },
+      { id: 'deadhang', day: 'Dia A', name: 'Dead Hang pronado', placeholder: 'ex: 45 seg', guide: 'Tempo máximo pendurado até a pegada abrir.' },
+      { id: 'broadjump', day: 'Dia A', name: 'Broad Jump (Salto Horizontal)', placeholder: 'ex: 2,15 m', guide: 'Melhor de 3 tentativas saindo parado.' },
+      { id: 'hipflexor', day: 'Dia A', name: 'Flexor de Quadril (sentado)', placeholder: 'ex: subiu 10 cm, leve tensão', guide: 'Costas retas, elevar 1 perna estendida por 5 s.' },
+      { id: 'handstand', day: 'Dia A', name: 'Inversão na Parede', placeholder: 'ex: 20 s barriga p/ parede', guide: 'Tempo + sensação em punhos, ombros e confiança.' },
+      { id: 'run5k', day: 'Dia B', name: 'Corrida 5 km (RPE 8/10)', placeholder: 'ex: 25:30 (pace 5:06)', guide: 'Ritmo forte controlado para calibrar zonas Z2/Limiar.' },
+      { id: 'emom', day: 'Dia B', name: 'EMOM 10\' Burpees (opcional)', placeholder: 'ex: 8/min (80 total)', guide: 'Quantos burpees limpos sustenta por minuto.' }
+    ];
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, val) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        // Sandboxed iframe: keep state in memory silently
+      }
+    }
+
+    let state = {
+      tab: 'cronograma',
+      week: 1,
+      dayIdx: 0,
+      expressMode: false,
+      hyroxMode: 'full',
+      hyroxDone: safeLoad("toji_hyrox_v1", {}),
+      guideCat: 'Todos',
+      guideQuery: '',
+      baselineVals: safeLoad('toji_baseline_v1', {}),
+      copied: false,
+      exportText: ''
+    };
+
+    function saveBaseline(id, val) {
+      state.baselineVals[id] = val;
+      safeSave('toji_baseline_v1', state.baselineVals);
+      updateBaselineProgress();
+    }
+
+    function updateBaselineProgress() {
+      const filled = BASELINE_TESTS.filter(t => (state.baselineVals[t.id] || '').trim().length > 0).length;
+      const pct = Math.round((filled / BASELINE_TESTS.length) * 100);
+      const countEl = document.getElementById('bl-count');
+      const barEl = document.getElementById('bl-bar');
+      if (countEl) countEl.textContent = `${filled}/${BASELINE_TESTS.length} preenchidos (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function copyBaselineSummary() {
+      const lines = ['Baseline Semana 0 — Projeto: Toji Fushiguro', ''];
+      BASELINE_TESTS.forEach(t => {
+        const v = (state.baselineVals[t.id] || '').trim();
+        lines.push(`- ${t.name}: ${v || '(não realizado)'}`);
+      });
+      const text = lines.join('\n');
+      state.exportText = text;
+
+      const finish = () => {
+        state.copied = true;
+        render();
+        setTimeout(() => { state.copied = false; render(); }, 2500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => {
+          fallbackCopy(text);
+          finish();
+        });
+      } else {
+        fallbackCopy(text);
+        finish();
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    function renderNav() {
+      document.getElementById('main-tabs').innerHTML = TABS.map(t => `
+        <button onclick="setTab('${t.id}')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+          state.tab === t.id
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }">${t.label}</button>
+      `).join('');
+
+      const ctx = document.getElementById('context-pill');
+      if (state.tab === 'cronograma') ctx.textContent = WEEK_CONFIG[state.week].label;
+      else if (state.tab === 'guia') ctx.textContent = `${EXERCISES.length} exercícios explicados + YouTube`;
+      else if (state.tab === 'hyrox') ctx.textContent = state.hyroxMode === 'half' ? 'Semana 2 · 6 Blocos' : 'Semana 4 · 8 Blocos';
+      else if (state.tab === 'trilhas') ctx.textContent = 'Horizonte de 12 semanas';
+      else ctx.textContent = 'Preencha e copie direto para o chat';
+    }
+
+    function renderCronograma() {
+      const days = getSchedule(state.week);
+      const activeDay = days[state.dayIdx];
+      const shownBlocks = state.expressMode ? activeDay.blocks.filter(b => b.core) : activeDay.blocks;
+
+      return `
+        <div class="space-y-4">
+          <!-- Barra de controles da Fase 1 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[1,2,3,4].map(n => `
+                <button onclick="setWeek(${n})" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                  state.week === n
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85'
+                }">Semana ${n}</button>
+              `).join('')}
+            </div>
+
+            <label class="flex items-center gap-2 text-xs cursor-pointer select-none px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <input type="checkbox" ${state.expressMode ? 'checked' : ''} onchange="toggleExpress()" class="accent-[var(--primary)] cursor-pointer" />
+              <span class="font-medium text-[var(--foreground)]">Modo Dia Corrido (~30 min)</span>
+            </label>
+          </div>
+
+          <!-- Master-Detail: Seletor de 7 dias + Detalhe do dia ativo -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Lista dos 7 dias -->
+            <div class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+              ${days.map((d, i) => `
+                <button onclick="setDay(${i})" class="text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] card-interactive shrink-0 w-44 lg:w-full cursor-pointer ${i === state.dayIdx ? 'day-active' : ''}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono font-bold ${i === state.dayIdx ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'}">${d.short}</span>
+                    <span class="text-xs font-mono text-[var(--muted-foreground)]">${state.expressMode ? d.fastDur : d.dur}</span>
+                  </div>
+                  <div class="text-xs font-medium text-[var(--foreground)] truncate mt-1">${d.focus}</div>
+                  <div class="flex items-center justify-between gap-2 mt-1.5">
+                    <span class="text-xs text-[var(--muted-foreground)] truncate">${d.loc}</span>
+                    <div class="flex items-center gap-0.5 shrink-0">
+                      ${[1,2,3,4,5].map(n => `<span class="w-1.5 h-2.5 rounded-sm ${n <= d.intensity ? (d.intensity === 1 ? 'bg-[var(--success)]' : 'bg-[var(--primary)]') : 'bg-[var(--secondary)]'}"></span>`).join('')}
+                    </div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Painel de detalhe do dia selecionado -->
+            <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-full pill-primary">${activeDay.full}</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">${activeDay.loc}</span>
+                    ${state.expressMode ? '<span class="text-xs font-medium px-2 py-0.5 rounded-full pill-warning">Essencial 30\'</span>' : ''}
+                  </div>
+                  <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)] mt-2">${activeDay.focus}</h2>
+                </div>
+                <span class="text-xs font-mono font-semibold px-3 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] shrink-0">
+                  ${state.expressMode ? activeDay.fastDur : activeDay.dur}
+                </span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${shownBlocks.map(b => `
+                  <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] ${b.core ? 'accent-left-primary' : 'accent-left-success'} space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-mono text-[var(--muted-foreground)]">${b.tag}</span>
+                      ${b.core ? '<span class="text-xs font-medium text-[var(--primary)]">Bloco Essencial</span>' : '<span class="text-xs text-[var(--muted-foreground)]">Complementar</span>'}
+                    </div>
+                    <div class="text-sm font-semibold text-[var(--foreground)]">${b.title}</div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${b.detail}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs">
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                  <span class="px-2 py-0.5 rounded-full pill-warning font-semibold shrink-0">Cue técnico</span>
+                  <span class="text-[var(--muted-foreground)] leading-relaxed">${activeDay.cue}</span>
+                </div>
+                <button onclick="setTab('guia')" class="px-2.5 py-1 rounded-lg pill-primary font-semibold cursor-pointer shrink-0">
+                  Ver Guia + YouTube →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredExercises() {
+      const q = (state.guideQuery || '').trim().toLowerCase();
+      return EXERCISES.filter(ex => {
+        const matchCat = state.guideCat === 'Todos' || ex.cat === state.guideCat;
+        const matchQ = !q ||
+          ex.name.toLowerCase().includes(q) ||
+          ex.pt.toLowerCase().includes(q) ||
+          ex.cat.toLowerCase().includes(q) ||
+          ex.equip.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+    }
+
+    function renderGuideCardsHTML(list) {
+      if (!list.length) {
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-1">
+            <div class="text-sm font-semibold text-[var(--foreground)]">Nenhum exercício encontrado</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Tente buscar por outro nome ou volte para a categoria "Todos".</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${list.map(ex => {
+            const ytUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.yt);
+            return `
+              <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 card-interactive flex flex-col justify-between gap-3">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-bold text-[var(--foreground)] leading-snug">${ex.name}</h3>
+                      <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${ex.pt}</p>
+                    </div>
+                    <span class="text-xs font-mono px-2 py-0.5 rounded-full pill-primary shrink-0">${ex.days}</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)]">${ex.cat}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${ex.equip}</span>
+                  </div>
+
+                  <ol class="space-y-1 text-xs text-[var(--foreground)] leading-relaxed list-decimal pl-4">
+                    ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+                  </ol>
+
+                  <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-snug">
+                    <strong class="text-[var(--warning)]">Atenção:</strong> ${ex.cue}
+                  </div>
+                </div>
+
+                <div class="pt-1 flex items-center justify-between gap-2">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <span>Ver demonstração no YouTube ↗</span>
+                  </a>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function updateGuideResults() {
+      const list = getFilteredExercises();
+      const grid = document.getElementById('guide-grid');
+      const count = document.getElementById('guide-count');
+      if (grid) grid.innerHTML = renderGuideCardsHTML(list);
+      if (count) count.textContent = `${list.length} de ${EXERCISES.length} exercícios`;
+    }
+
+    function renderGuia() {
+      const list = getFilteredExercises();
+      return `
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-[var(--foreground)]">Biblioteca Visual de Exercícios</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Tradução, passo a passo rápido, ponto de atenção e busca direta de tutorial no YouTube.</p>
+              </div>
+              <span id="guide-count" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] shrink-0">${list.length} de ${EXERCISES.length} exercícios</span>
+            </div>
+
+            <div class="relative">
+              <input
+                id="guide-search"
+                type="text"
+                value="${(state.guideQuery || '').replace(/"/g, '&quot;')}"
+                placeholder="Buscar exercício (ex: Turkish, Couch, False Grip, Pirouette, Swing...)"
+                oninput="setGuideQuery(this.value)"
+                class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+              />
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
+              ${EXERCISE_CATEGORIES.map(c => `
+                <button onclick="setGuideCat('${c}')" class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-all shrink-0 ${
+                  state.guideCat === c
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85'
+                }">${c}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="guide-grid">${renderGuideCardsHTML(list)}</div>
+        </div>
+      `;
+    }
+
+    function renderHyrox() {
+      const list = state.hyroxMode === 'half' ? HYROX_STATIONS.filter(s => s.half) : HYROX_STATIONS;
+      const done = list.filter(s => state.hyroxDone[s.n]).length;
+      const runTotal = state.hyroxMode === 'half' ? '4,8 km (6×800 m)' : '6,4–8 km (8×800 m–1 km)';
+      const estTime = state.hyroxMode === 'half' ? '45–55 min' : '65–75 min';
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold text-[var(--foreground)]">HYROX da Praça — 100% Sem Academia</h2>
+                <span class="text-xs font-mono px-2 py-0.5 rounded-full pill-success">${done}/${list.length} concluídas</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Corrida total: <strong class="text-[var(--foreground)]">${runTotal}</strong> · Duração estimada: <strong class="text-[var(--foreground)]">${estTime}</strong> · Ritmo alvo na corrida: 75–80%
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="setHyrox('half')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                state.hyroxMode === 'half' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'
+              }">Sem 2 · Half (6)</button>
+              <button onclick="setHyrox('full')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                state.hyroxMode === 'full' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'
+              }">Sem 4 · Full (8)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${list.map(st => {
+              const isDone = !!state.hyroxDone[st.n];
+              return `
+                <div onclick="toggleHyrox(${st.n})" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 card-interactive cursor-pointer space-y-2.5 ${isDone ? 'accent-left-success opacity-80' : 'accent-left-primary'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md ${isDone ? 'pill-success' : 'pill-primary'}">#${st.n}</span>
+                      <span class="text-xs text-[var(--muted-foreground)]">800 m corrida →</span>
+                    </div>
+                    <span class="text-xs font-mono font-semibold text-[var(--foreground)]">${st.target}</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="text-sm font-bold ${isDone ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${st.adapted}</div>
+                    <span class="text-xs ${isDone ? 'text-[var(--success)] font-bold' : 'text-[var(--muted-foreground)]'}">${isDone ? '✓' : '○'}</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+                    <span>Substitui: ${st.official}</span>
+                    <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]">${st.focus}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrilhas() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${SKILLS.map(sk => `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+              <div class="pb-3 border-b border-[var(--card-border)]">
+                <h3 class="text-base font-bold text-[var(--foreground)]">${sk.title}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${sk.subtitle}</p>
+              </div>
+              <div class="space-y-3">
+                ${sk.steps.map((st, idx) => `
+                  <div class="flex gap-3">
+                    <div class="flex flex-col items-center shrink-0">
+                      <span class="w-6 h-6 rounded-full text-xs font-mono font-bold flex items-center justify-center ${st.active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${idx + 1}</span>
+                      ${idx < sk.steps.length - 1 ? '<span class="w-px flex-1 bg-[var(--border)] my-1"></span>' : ''}
+                    </div>
+                    <div class="pb-1 min-w-0">
+                      <span class="text-xs font-semibold ${st.active ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'}">${st.tag}</span>
+                      <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${st.goal}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBaseline() {
+      const filled = BASELINE_TESTS.filter(t => (state.baselineVals[t.id] || '').trim().length > 0).length;
+      const pct = Math.round((filled / BASELINE_TESTS.length) * 100);
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-[var(--foreground)]">Ficha Interativa do Baseline (Semana 0)</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Preencha seus resultados abaixo (salvo automaticamente no navegador) e clique em copiar para enviar no chat.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="bl-count" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">${filled}/${BASELINE_TESTS.length} preenchidos (${pct}%)</span>
+                <button onclick="copyBaselineSummary()" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                  state.copied ? 'pill-success' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                }">${state.copied ? '✓ Copiado!' : 'Copiar p/ o chat'}</button>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="bl-bar" class="h-full bg-[var(--primary)] transition-all" style="width:${pct}%"></div>
+            </div>
+            ${state.exportText ? `
+              <div class="pt-2 space-y-1">
+                <div class="text-xs text-[var(--muted-foreground)]">Resumo pronto (selecione e copie caso o navegador bloqueie cópia automática):</div>
+                <textarea readonly rows="5" onclick="this.select()" class="w-full p-2.5 rounded-lg text-xs font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${state.exportText}</textarea>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${BASELINE_TESTS.map(t => `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-[var(--foreground)]">${t.name}</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded-full ${t.day === 'Dia A' ? 'pill-primary' : 'pill-success'} shrink-0">${t.day}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-snug">${t.guide}</p>
+                <input
+                  type="text"
+                  value="${(state.baselineVals[t.id] || '').replace(/"/g, '&quot;')}"
+                  placeholder="${t.placeholder}"
+                  oninput="saveBaseline('${t.id}', this.value)"
+                  class="w-full px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+                />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      const root = document.getElementById('panel-root');
+      if (state.tab === 'cronograma') root.innerHTML = renderCronograma();
+      else if (state.tab === 'guia') root.innerHTML = renderGuia();
+      else if (state.tab === 'hyrox') root.innerHTML = renderHyrox();
+      else if (state.tab === 'trilhas') root.innerHTML = renderTrilhas();
+      else root.innerHTML = renderBaseline();
+    }
+
+    window.setTab = (id) => { state.tab = id; render(); };
+    window.setWeek = (n) => { state.week = n; render(); };
+    window.setDay = (i) => { state.dayIdx = i; render(); };
+    window.toggleExpress = () => { state.expressMode = !state.expressMode; render(); };
+    window.setHyrox = (m) => { state.hyroxMode = m; render(); };
+    window.toggleHyrox = (n) => { state.hyroxDone[n] = !state.hyroxDone[n]; safeSave("toji_hyrox_v1", state.hyroxDone); render(); };
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      if (mode === "light") root.classList.add("light");
+      else root.classList.remove("light");
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.textContent = mode === "light" ? "☾ Escuro" : "☀ Claro";
+    }
+    let currentTheme = safeLoad("toji_theme_v1", "dark");
+    applyTheme(currentTheme);
+    window.toggleTheme = () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      safeSave("toji_theme_v1", currentTheme);
+      applyTheme(currentTheme);
+    };
+    window.setGuideCat = (c) => { state.guideCat = c; render(); };
+    window.setGuideQuery = (q) => { state.guideQuery = q; updateGuideResults(); };
+    window.saveBaseline = saveBaseline;
+    window.copyBaselineSummary = copyBaselineSummary;
+
+    render();
+  </script>
+</body>
+</html>

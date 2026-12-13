@@ -1,0 +1,17 @@
+{
+  "name": "Projeto: Toji Fushiguro",
+  "short_name": "Projeto Toji",
+  "description": "Painel interativo de preparação física funcional — Calistenia, Kettlebell 14 kg, Corrida Híbrida e HYROX da Praça.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141413",
+  "theme_color": "#141413",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
